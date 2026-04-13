@@ -39,14 +39,31 @@ body.sidenav-collapsed #scroll-progress{left:0;}
 .act-btn{padding:5px 12px;border-radius:20px;font-size:10px;font-weight:600;cursor:pointer;border:1px solid #1a2e4a;background:transparent;color:#8aaccc;transition:.15s;text-decoration:none;white-space:nowrap;}
 .act-btn:hover{border-color:#00d4ff;color:#00d4ff;background:rgba(0,212,255,.08);}
 .act-btn.act-current{background:#00d4ff;color:#060d18;border-color:#00d4ff;}
+.act-btn-pbi{border-color:#f2c811;color:#f2c811;}
+.act-btn-pbi:hover{border-color:#f2c811;color:#1a1000;background:#f2c811;}
+.act-btn-tab{border-color:#e8762d;color:#e8762d;}
+.act-btn-tab:hover{border-color:#e8762d;color:#fff;background:#e8762d;}
+#scroll-top{position:fixed;bottom:32px;right:28px;z-index:999;width:40px;height:40px;border-radius:50%;background:rgba(6,13,24,.92);border:1px solid #1a2e4a;color:#00d4ff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,border-color .2s,transform .2s;backdrop-filter:blur(8px);}
+#scroll-top.visible{opacity:1;pointer-events:auto;}
+#scroll-top:hover{border-color:#00d4ff;background:rgba(0,212,255,.12);transform:translateY(-3px);}
 .act-label{margin: 10px;font-size:9px;color:#5f80a0;font-weight:500;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
 #main{margin-left:210px;min-height:100vh;padding-top:48px;transition:margin-left .25s ease;}
 #scroll-progress{position:fixed;top:48px;left:210px;right:0;height:2px;background:rgba(0,212,255,.15);z-index:98;transition:left .25s ease;}
 #scroll-bar{height:100%;background:linear-gradient(90deg,#00d4ff,#a78bfa);width:0%;transition:width .1s;}
 #hero{min-height:calc(100vh - 48px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 40px;
+  position:relative;overflow:hidden;
   background:radial-gradient(ellipse at 30% 40%,rgba(0,212,255,.08) 0%,transparent 60%),
              radial-gradient(ellipse at 70% 60%,rgba(127,255,110,.06) 0%,transparent 60%);}
+#hero::before{content:'';position:absolute;inset:0;background:url('landing_page.JPEG') center/cover no-repeat;opacity:0.13;z-index:0;filter:saturate(0.6);}
+#hero>*{position:relative;z-index:1;}
 .hero-badge{display:inline-block;padding:4px 14px;border:1px solid #00d4ff;border-radius:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#00d4ff;}
+.hero-backdrop{position:relative;width:100%;max-width:640px;height:180px;margin:10px auto 18px;display:flex;align-items:center;justify-content:center;}
+.hero-backdrop svg{width:100%;height:100%;}
+.globe-tag{position:absolute;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;pointer-events:none;}
+.globe-tag-left{left:0;top:50%;transform:translateY(-50%);color:#00d4ff;}
+.globe-tag-right{right:0;top:50%;transform:translateY(-50%);color:#a78bfa;}
+@keyframes globe-spin{0%{opacity:0.18}50%{opacity:0.32}100%{opacity:0.18}}
+.globe-grid{animation:globe-spin 4s ease-in-out infinite;}
 .team-members{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom: 20px;}
 .team-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#5f80a0;margin-right:4px;}
 .team-members .hero-badge{margin-bottom:0;}
@@ -139,6 +156,22 @@ body.sidenav-collapsed #scroll-progress{left:0;}
 .chart-insight strong{color:#9fd4ff;}
 .switch-row{display:flex;align-items:center;gap:8px;font-size:10px;color:#8aaccc;}
 .switch-row input{accent-color:#00d4ff;}
+.embed-section{padding:52px 28px 40px;border-top:1px solid #1a2e4a;background:linear-gradient(180deg,#08111d 0%,#071018 100%);}
+.embed-section .section-header{margin-bottom:32px;}
+.embed-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:900px){.embed-grid{grid-template-columns:1fr;}}
+.embed-card{background:#0a1828;border:1px solid #1a2e4a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.embed-card-header{padding:14px 18px 12px;border-bottom:1px solid #1a2e4a;display:flex;align-items:center;gap:10px;}
+.embed-card-logo{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+.embed-logo-pbi{background:linear-gradient(135deg,#f2c811,#e6a817);color:#1a1000;}
+.embed-logo-tab{background:linear-gradient(135deg,#e8762d,#c0392b);color:#fff;}
+.embed-card-title{font-size:12px;font-weight:700;color:#e4f0fc;}
+.embed-card-sub{font-size:10px;color:#5f80a0;margin-top:1px;}
+.embed-frame-wrap{position:relative;width:100%;height:500px;background:#06101a;}
+.embed-frame-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.embed-notice{padding:10px 18px;font-size:10px;color:#3a5570;background:#060e18;border-top:1px solid #0f1e30;display:flex;align-items:center;gap:6px;}
+.embed-open-btn{flex-shrink:0;padding:5px 12px;border:1px solid #1a2e4a;border-radius:20px;font-size:10px;letter-spacing:1px;color:#8aaccc;text-decoration:none;transition:border-color .2s,color .2s;}
+.embed-open-btn:hover{border-color:#00d4ff;color:#00d4ff;}
 .page-footer{padding:48px 28px 36px;border-top:1px solid #1a2e4a;color:#8aaccc;font-size:12px;background:#08111d;text-align:center;line-height:1.8;}
 .page-footer strong{color:#e4f0fc;}
 .page-footer a{color:#00d4ff;text-decoration:none;border-bottom:1px solid rgba(0,212,255,0.3);padding-bottom:1px;transition:color .2s,border-color .2s;}
@@ -228,17 +261,75 @@ body.sidenav-collapsed #scroll-progress{left:0;}
   <a class="act-btn" href="#act4">Drivers</a>
   <a class="act-btn" href="#act5">Dynamic</a>
   <a class="act-btn" href="#act6">Compare</a>
+  <span style="flex:1"></span>
+  <a class="act-btn act-btn-pbi" href="#ext-dashboards">&#9889; Power BI</a>
+  <a class="act-btn act-btn-tab" href="#ext-dashboards">T Tableau</a>
 </div>
 
 <div id="main">
 <section id="hero">
   <div class="hero-badge">CSCE 5320 &#183; Final Project &#183; Data Visualization</div>
   <div class="team-members">
-    <span class="team-label">Group 7</span>
-    <span class="hero-badge">SM Mazharul Hoque Chowdhury</span>
+    <span class="hero-badge " style="border:1px solid #796f9c46"><strong>Group 7</strong></span>
+    <span class="hero-badge">S M Mazharul Hoque Chowdhury</span>
     <span class="hero-badge">Avijeet Shil</span>
-    <span class="hero-badge">Rubayet Tanmoy</span>
+    <span class="hero-badge">Rubayet Kabir Tanmoy</span>
   </div>
+
+  <!-- decorative globe backdrop -->
+  <div class="hero-backdrop">
+    <span class="globe-tag globe-tag-left">CO&#8322; Emissions</span>
+    <span class="globe-tag globe-tag-right">Renewable Energy</span>
+    <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="gc"><circle cx="250" cy="90" r="82"/></clipPath>
+        <radialGradient id="gg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.12"/>
+          <stop offset="55%" stop-color="#7f6fff" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="gf"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <!-- outer radial glow -->
+      <circle cx="250" cy="90" r="150" fill="url(#gg)"/>
+      <!-- blurred inner glow -->
+      <circle cx="250" cy="90" r="82" fill="rgba(0,212,255,0.07)" filter="url(#gf)"/>
+      <!-- globe outline -->
+      <circle cx="250" cy="90" r="82" fill="rgba(0,212,255,0.03)" stroke="#00d4ff" stroke-width="0.8" opacity="0.4"/>
+      <!-- latitude lines (horizontal ellipses, clipped) -->
+      <g class="globe-grid" clip-path="url(#gc)" stroke="#00d4ff" stroke-width="0.6" fill="none">
+        <ellipse cx="250" cy="90"  rx="82" ry="16"/><!-- equator -->
+        <ellipse cx="250" cy="48"  rx="71" ry="14"/><!-- 30°N -->
+        <ellipse cx="250" cy="132" rx="71" ry="14"/><!-- 30°S -->
+        <ellipse cx="250" cy="14"  rx="41" ry="8"/> <!-- 60°N -->
+        <ellipse cx="250" cy="166" rx="41" ry="8"/> <!-- 60°S -->
+      </g>
+      <!-- longitude lines (vertical ellipses, clipped) -->
+      <g class="globe-grid" clip-path="url(#gc)" stroke="#a78bfa" stroke-width="0.6" fill="none">
+        <line x1="250" y1="8" x2="250" y2="172"/>        <!-- prime meridian -->
+        <ellipse cx="250" cy="90" rx="41" ry="82"/>      <!-- 30° -->
+        <ellipse cx="250" cy="90" rx="71" ry="82"/>      <!-- 60° -->
+      </g>
+      <!-- glowing poles -->
+      <circle cx="250" cy="8"   r="2" fill="#00d4ff" opacity="0.5"/>
+      <circle cx="250" cy="172" r="2" fill="#00d4ff" opacity="0.5"/>
+      <!-- center pulse dot -->
+      <circle cx="250" cy="90" r="3"  fill="#00d4ff" opacity="0.9"/>
+      <circle cx="250" cy="90" r="9"  fill="none" stroke="#00d4ff" stroke-width="0.7" opacity="0.35"/>
+      <circle cx="250" cy="90" r="18" fill="none" stroke="#00d4ff" stroke-width="0.4" opacity="0.18"/>
+      <!-- data dots scattered on globe -->
+      <circle cx="295" cy="62"  r="3" fill="#ffd166" opacity="0.7"/>
+      <circle cx="210" cy="110" r="2.5" fill="#7fffb0" opacity="0.65"/>
+      <circle cx="272" cy="118" r="2" fill="#a78bfa" opacity="0.7"/>
+      <circle cx="228" cy="72"  r="2" fill="#00d4ff" opacity="0.6"/>
+      <circle cx="316" cy="95"  r="2" fill="#ff9a6b" opacity="0.6"/>
+      <!-- connecting lines between dots -->
+      <line x1="295" y1="62" x2="250" y2="90" stroke="#ffd166" stroke-width="0.4" opacity="0.3"/>
+      <line x1="210" y1="110" x2="250" y2="90" stroke="#7fffb0" stroke-width="0.4" opacity="0.3"/>
+      <line x1="272" y1="118" x2="250" y2="90" stroke="#a78bfa" stroke-width="0.4" opacity="0.3"/>
+    </svg>
+  </div>
+
   <h1>Global <span>Energy &amp; Emissions</span><br/>Intelligence Dashboard</h1>
   <p class="sub">35 interactive visualizations exploring the relationship between renewable energy adoption and CO&#8322; emissions across 204 countries (1961&#8211;2023) with 10-country deep-dive analysis.</p>
   <div id="kpi-container" class="kpi-row">
@@ -625,6 +716,60 @@ body.sidenav-collapsed #scroll-progress{left:0;}
     </div>
   </div>
 </section>
+
+<!-- ===== EXTERNAL DASHBOARDS ===== -->
+<section class="embed-section" id="ext-dashboards">
+  <div class="section-header" style="text-align:center;">
+    <div class="section-num">External &#183; Dashboards</div>
+    <div class="section-title">Power BI &amp; Tableau Dashboards</div>
+    <div class="section-desc" style="max-width:520px;margin:6px auto 0;">Interactive dashboards built alongside this D3 analysis. Use the controls inside each embed to explore further.</div>
+  </div>
+  <div class="embed-grid">
+
+    <!-- Power BI -->
+    <div class="embed-card">
+      <div class="embed-card-header">
+        <div class="embed-card-logo embed-logo-pbi">&#9889;</div>
+        <div style="flex:1">
+          <div class="embed-card-title">Power BI Dashboard</div>
+          <div class="embed-card-sub">Global Energy &amp; Emissions &#183; Interactive Report</div>
+        </div>
+        <a class="embed-open-btn" href="https://app.powerbi.com/groups/me/reports/cc4ba85f-fa21-499d-b40b-8ea033bcacd0/6d49a65f3803b9240ce7?experience=power-bi" target="_blank" rel="noopener">Open &#8599;</a>
+      </div>
+      <div class="embed-frame-wrap">
+        <iframe
+          src="https://app.powerbi.com/view?r=eyJrIjoiNTNkMWIxMjYtMDkyMi00ODViLWFhYjQtOTFiODViNDRmYzVhIiwidCI6IjcwZGUxOTkyLTA3YzYtNDgwZi1hMzE4LWExYWZjYmEwMzk4MyIsImMiOjN9"
+          frameborder="0"
+          allowFullScreen="true"
+          title="Power BI Dashboard">
+        </iframe>
+      </div>
+      <div class="embed-notice">&#9432;&nbsp; Power BI public report &middot; project 1 updated</div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="embed-card">
+      <div class="embed-card-header">
+        <div class="embed-card-logo embed-logo-tab">T</div>
+        <div style="flex:1">
+          <div class="embed-card-title">Tableau Dashboard</div>
+          <div class="embed-card-sub">Global Energy &amp; Emissions &#183; Interactive View</div>
+        </div>
+        <a class="embed-open-btn" href="https://public.tableau.com/app/profile/rubayet.kabir.tonmoy1593/viz/Project-1Group-07C02Change/CO2Change" target="_blank" rel="noopener">Open &#8599;</a>
+      </div>
+      <div class="embed-frame-wrap">
+        <iframe
+          src="https://public.tableau.com/views/Project-1Group-07C02Change/CO2Change?:embed=yes&:display_count=no&:showVizHome=no&:toolbar=yes"
+          allowFullScreen="true"
+          title="Tableau Dashboard">
+        </iframe>
+      </div>
+      <div class="embed-notice">&#9432;&nbsp; Tableau Public &middot; CO&#8322; Change &middot; Project 1 Group 07</div>
+    </div>
+
+  </div>
+</section>
+
 <footer class="page-footer">
   This dashboard compares two shared datasets:
   <a href='https://www.kaggle.com/datasets/mackness/global-gdp-and-co-emissions-dataset-19602022/data?select=gdp_co2_by_country_v2.csv' target="_blank">gdp_co2_by_country.csv</a>
@@ -3136,6 +3281,13 @@ window.addEventListener('resize',()=>{
   scheduleBlink();
 })();
 
+</script>
+
+<!-- Scroll to top -->
+<button id="scroll-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8679;</button>
+<script>
+  const _st=document.getElementById('scroll-top');
+  window.addEventListener('scroll',()=>{_st.classList.toggle('visible',window.scrollY>400);},{passive:true});
 </script>
 </body>
 </html>
