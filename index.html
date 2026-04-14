@@ -3150,7 +3150,7 @@ function buildTable(){
   if(!data.length)return;
   const cols=[
     {key:'country',label:'Country',fmt:v=>v},
-    {key:'co2',label:'CO₂ 2023 (Mt)'},
+    {key:'co2',label:'CO₂ 2023 (Mt)',fmt:v=>fmtNum(v)},
     {key:'per_capita',label:'CO₂/capita (t)',fmt:v=>v.toFixed(2)},
     {key:'pop',label:'Population (M)',fmt:v=>fmtNum(v)},
     {key:'cat',label:'Emission Band',fmt:v=>v},
@@ -3162,7 +3162,7 @@ function buildTable(){
     const tbl=document.createElement('table');tbl.className='data-table';
     const thRow=document.createElement('tr');
     cols.forEach(c=>{
-      const th=document.createElement('th');th.textContent=c.label+(c.key===sortKey?(sortDir===1?'?':'?'):'' );
+      const th=document.createElement('th');th.textContent=c.label+(c.key===sortKey?(sortDir===1?' ↑':' ↓'):'' );
       th.onclick=()=>{if(sortKey===c.key)sortDir*=-1;else{sortKey=c.key;sortDir=-1;}render();};
       thRow.appendChild(th);
     });
