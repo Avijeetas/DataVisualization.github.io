@@ -3150,7 +3150,7 @@ function buildTable(){
   if(!data.length)return;
   const cols=[
     {key:'country',label:'Country',fmt:v=>v},
-    {key:'co2',label:'CO₂ 2023 (Mt)',fmt:v=>fmtNum(v)},
+    {key:'co2',label:'CO₂ 2023 (Mt)'},
     {key:'per_capita',label:'CO₂/capita (t)',fmt:v=>v.toFixed(2)},
     {key:'pop',label:'Population (M)',fmt:v=>fmtNum(v)},
     {key:'cat',label:'Emission Band',fmt:v=>v},
